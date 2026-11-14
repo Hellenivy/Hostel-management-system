@@ -1,0 +1,61 @@
+{% extends "hostel/base.html" %}
+
+{% block title %}Change room{% endblock %}
+
+{% block content %}
+    <div class="page-header">
+        <div>
+            <h1>Change room</h1>
+            <p class="page-subtitle">You live in room {{ tenant.room.room_number }}.Ask the admin to move you to another room.</p>
+        </div>
+    </div>
+
+    {% if waiting %}
+    <div class="card" style="padding: 16px 20px; margin-bottom: 16px; display: flex; gap: 16px; align-items: center; justify-content: space-between; flex-wrap: wrap;">
+        <div>
+            <strong>Your request to move to room {{ waiting.to_room.room_number }} is waiting.</strong><br>
+            <span class="subtle">The admin will approve or reject it.</span>
+        </div>
+        <form method="post" action="{% url 'cancel_change' waiting.id %}" style="margin: 0;">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-sm btn-secondary">Cancel request</button>
+        </form>
+    </div>
+    {% elif has_rooms %}
+    <form method="post" class="card form-card">
+        {% csrf_token %}
+        {% include "hostel/_form_fields.html" %}
+        <p class="subtle">Your new rent starts in the month admin approves the move.Earlier months stay at your old rent.</p>
+        <div class="form-actions">
+            <button type="submit" class="btn">Send request</button>
+        </div>
+    </form>
+    {% else %}
+    <div class="card" style="padding: 16px 20px; margin-bottom: 16px;">
+        <span class="subtle">No other room has a free bed right now.Check again later.</span>
+    </div>
+    {% endif %}
+
+    {% if history %}
+    <h2 style="margin-top: 24px;">Earlier requests</h2>
+    <div class="card table-card">
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr><th>From</th><th>To</th><th>Status</th><th>Date</th></tr>
+                </thead>
+                <tbody>
+                    {% for c in history %}
+                    <tr>
+                        <td>{{ c.from_room.room_number }}</td>
+                        <td>{{ c.to_room.room_number }}</td>
+                        <td>{{ c.status }}</td>
+                        <td class="muted">{{ c.created_at|date:"d M Y" }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    {% endif %}
+{% endblock %}

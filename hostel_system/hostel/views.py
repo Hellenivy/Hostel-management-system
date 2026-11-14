@@ -21,8 +21,7 @@ from .decorators import staff_required
 from .booking import save_tenant_form
 from .models import Booking, Room, Tenant, Payment, Complaint, MpesaTransaction
 from .forms import (
-    PaymentForm, RoomForm, TenantForm, ComplaintForm,
-    TenantComplaintForm, AdminUserForm, TenantAccountForm,
+    PaymentForm, RoomForm, TenantForm, ComplaintForm,TenantComplaintForm, AdminUserForm, TenantAccountForm,TenantEditForm
 )
 from .mpesa import initiate_stk_push, query_stk_push, format_phone_number
 
@@ -35,11 +34,11 @@ STK_PENDING_TIMEOUT = timedelta(minutes=3)
 
 
 def rent_summary(tenant):
-    """Rent is billed monthly, starting from the tenant's move-in month."""
+    """Rent is billed monthly,starting from the tenant's move-in month."""
     monthly_rent = tenant.room.rent_amount if tenant.room else Decimal("0.00")
     months_billed = tenant.months_billed()
 
-    rent_due = monthly_rent * months_billed
+    rent_due = monthly_rent * months_billed + tenant.rent_adjustment
 
     total_paid = sum(
         Payment.objects.filter(tenant=tenant).values_list("amount", flat=True),
@@ -149,11 +148,11 @@ def add_tenant(request):
 def edit_tenant(request, tenant_id):
     tenant = get_object_or_404(Tenant, id=tenant_id)
     if request.method == "POST":
-        form = save_tenant_form(TenantForm, request.POST, instance=tenant)
+        form = save_tenant_form(TenantEditForm, request.POST, instance=tenant)
         if not form.errors:
             return redirect('dashboard')
     else:
-        form = TenantForm(instance=tenant)
+        form = TenantEditForm(instance=tenant)
     return render(request, "hostel/edit_tenant.html", {"form": form, "tenant": tenant})
 
 

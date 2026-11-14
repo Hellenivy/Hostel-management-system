@@ -1,6 +1,6 @@
 from django.contrib.auth import views as auth_views
 from django.urls import path, reverse_lazy
-from . import booking_admin_views,reports,student_views,views
+from . import booking_admin_views,reports,room_change_views,student_views,views
 urlpatterns = [
     path(
         'account/password/',
@@ -34,6 +34,11 @@ urlpatterns = [
     path('bookings/', booking_admin_views.bookings_list, name='bookings'),
     path('bookings/<int:booking_id>/confirm/', booking_admin_views.confirm_booking_page, name='confirm_booking'),
     path('bookings/<int:booking_id>/cancel/', booking_admin_views.cancel_booking_page, name='cancel_booking'),
+    path('change-room/', room_change_views.change_room, name='change_room'),
+    path('change-room/<int:request_id>/cancel/', room_change_views.cancel_change, name='cancel_change'),
+    path('room-changes/', room_change_views.room_changes_list, name='room_changes'),
+    path('room-changes/<int:request_id>/approve/', room_change_views.approve_change_page, name='approve_change'),
+    path('room-changes/<int:request_id>/reject/', room_change_views.reject_change_page, name='reject_change'),
     path('reports/', reports.reports_index, name='reports'),
     path('reports/<slug:slug>/', reports.report_detail, name='report_detail'),
     path('balances/', views.balances, name='balances'),

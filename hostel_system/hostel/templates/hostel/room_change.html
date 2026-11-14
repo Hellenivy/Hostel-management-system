@@ -1,0 +1,65 @@
+{% extends "hostel/base.html" %}
+
+{% block title %}Room changes{% endblock %}
+
+{% block content %}
+    <div class="page-header">
+        <div>
+            <h1>Room changes</h1>
+            <p class="page-subtitle">Tenants who asked to move to another room.</p>
+        </div>
+    </div>
+
+    <div class="card table-card">
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Tenant</th>
+                        <th>From</th>
+                        <th>To</th>
+                        <th class="num">Rent now &rarr; new (KES)</th>
+                        <th>Reason</th>
+                        <th>Status</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for c in changes %}
+                    <tr>
+                        <td class="strong">{{ c.tenant.full_name }}</td>
+                        <td>{{ c.from_room.room_number }}</td>
+                        <td>{{ c.to_room.room_number }}</td>
+                        <td class="num">{{ c.from_room.rent_amount|floatformat:"2g" }} &rarr; {{ c.to_room.rent_amount|floatformat:"2g" }}</td>
+                        <td class="muted">{{ c.reason|default:"-" }}</td>
+                        <td>
+                            {% if c.status == "Pending" %}
+                                <span class="badge badge-amber">Pending</span>
+                            {% elif c.status == "Approved" %}
+                                <span class="badge badge-green">Approved</span>
+                            {% else %}
+                                <span class="badge badge-red">{{ c.status }}</span>
+                            {% endif %}
+                        </td>
+                        <td class="num" style="white-space: nowrap;">
+                            {% if c.status == "Pending" %}
+                                <form method="post" action="{% url 'approve_change' c.id %}" style="display:inline">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn btn-sm">Approve</button>
+                                </form>
+                                <form method="post" action="{% url 'reject_change' c.id %}" style="display:inline"
+                                      onsubmit="return confirm('Reject this request?');">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn btn-sm btn-secondary">Reject</button>
+                                </form>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="7" class="subtle">No requests yet.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+{% endblock %}

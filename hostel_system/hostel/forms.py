@@ -126,3 +126,20 @@ class TenantAccountForm(UserCreationForm):
             tenant.user = user
             tenant.save(update_fields=['user'])
         return user
+
+
+
+class TenantEditForm(TenantForm):
+    # Rooms are changed on the Room changes page, so the rent stays correct.
+    class Meta(TenantForm.Meta):
+        fields = ['full_name', 'phone', 'id_number', 'move_in_date']
+
+
+class RoomChangeForm(forms.Form):
+    room = forms.ModelChoiceField(queryset=Room.objects.none(), label="New room")
+    reason = forms.CharField(required=False, max_length=200, label="Reason (optional)")
+
+    def __init__(self, *args, rooms=None, **kwargs):
+        super().__init__(*args, **kwargs)
+        if rooms is not None:
+            self.fields["room"].queryset = rooms

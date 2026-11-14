@@ -21,10 +21,12 @@ class Tenant(models.Model):
     id_number = models.CharField(max_length=20)
     room = models.ForeignKey(Room, on_delete=models.SET_NULL, null=True)
     move_in_date = models.DateField()
-    # Set when the tenant leaves; the room bed is freed but the record and
+    # Set when the tenant leaves;the room bed is freed but the record and
     # payment history are kept.
     move_out_date = models.DateField(null=True, blank=True)
-    # Login for the tenant portal; empty until an admin creates one.
+    # Fixes the rent when a tenant changes rooms (see room_change.py).
+    rent_adjustment = models.DecimalField(max_digits=10, decimal_places=2, default=0)
+    # Login for the tenant portal;empty until an admin creates one.
     user = models.OneToOneField(
         settings.AUTH_USER_MODEL,
         on_delete=models.SET_NULL,
@@ -37,7 +39,7 @@ class Tenant(models.Model):
         return self.full_name
 
     def months_billed(self):
-        # Rent is billed monthly, from the move-in month to the move-out
+        # Rent is billed monthly,from the move-in month to the move-out
         # month (or this month if the tenant is still living here).
         today = timezone.localdate()
         end = today
@@ -52,9 +54,9 @@ class Tenant(models.Model):
         )
 
     def balance(self):
-        # Rent billed so far minus everything paid, as shown on the Balances page.
+        # Rent billed so far minus everything paid,shown on the Balances page.
         monthly_rent = self.room.rent_amount if self.room else Decimal("0")
-        rent_due = monthly_rent * self.months_billed()
+        rent_due = monthly_rent * self.months_billed() + self.rent_adjustment
         paid = self.payment_set.aggregate(total=Sum("amount"))["total"] or Decimal("0")
         return rent_due - paid
 
@@ -144,3 +146,14 @@ class Booking(models.Model):
 
     def __str__(self):
         return f"{self.full_name} - room {self.room} - {self.status}"
+
+class RoomChangeRequest(models.Model):
+    tenant = models.ForeignKey(Tenant, on_delete=models.CASCADE)
+    from_room = models.ForeignKey(Room, on_delete=models.CASCADE, related_name="+")
+    to_room = models.ForeignKey(Room, on_delete=models.CASCADE, related_name="+")
+    reason = models.CharField(max_length=200, blank=True)
+    status = models.CharField(max_length=20, default="Pending")
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"{self.tenant.full_name}: {self.from_room} to {self.to_room} ({self.status})"
