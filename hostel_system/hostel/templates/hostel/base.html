@@ -3,12 +3,14 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+
     <title>{% block title %}Smart Hostel{% endblock %} · Smart Hostel</title>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
     <style>
-    
         :root {
             --bg: #fafafa;
             --surface: #ffffff;
@@ -45,14 +47,19 @@
             --radius: 10px;
             --radius-lg: 14px;
             --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
-            --shadow: 0 4px 16px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+            --shadow: 0 4px 16px rgba(0, 0, 0, 0.06),
+                      0 1px 2px rgba(0, 0, 0, 0.04);
             --sidebar-width: 240px;
         }
 
         /* Base */
-        *, *::before, *::after { box-sizing: border-box; }
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
 
-        html { -webkit-text-size-adjust: 100%; }
+        html {
+            -webkit-text-size-adjust: 100%;
+        }
 
         body {
             margin: 0;
@@ -64,8 +71,14 @@
             -webkit-font-smoothing: antialiased;
         }
 
-        a { color: var(--brand-hover); text-decoration: none; }
-        a:hover { color: var(--text); }
+        a {
+            color: var(--brand-hover);
+            text-decoration: none;
+        }
+
+        a:hover {
+            color: var(--text);
+        }
 
         :focus-visible {
             outline: 2px solid var(--brand);
@@ -112,7 +125,11 @@
             font-size: 16px;
             letter-spacing: -0.01em;
         }
-        .brand:hover { color: var(--text); }
+
+        .brand:hover {
+            color: var(--text);
+        }
+
         .brand-mark {
             display: grid;
             place-items: center;
@@ -137,6 +154,7 @@
             flex-direction: column;
             gap: 2px;
         }
+
         .nav a {
             display: flex;
             align-items: center;
@@ -147,28 +165,35 @@
             font-weight: 500;
             transition: background 0.15s, color 0.15s;
         }
+
         .nav a:hover {
             background: var(--sidebar-hover);
             color: var(--sidebar-active);
         }
+
         .nav a.active {
             background: var(--brand-soft);
             color: var(--brand-hover);
             font-weight: 600;
         }
-        .nav a.active .icon { color: var(--brand); }
+
+        .nav a.active .icon {
+            color: var(--brand);
+        }
 
         .sidebar-footer {
             margin-top: auto;
             padding-top: 16px;
             border-top: 1px solid var(--border);
         }
+
         .user {
             display: flex;
             align-items: center;
             gap: 10px;
             padding: 8px 10px;
         }
+
         .user-name {
             color: var(--text);
             font-weight: 500;
@@ -176,7 +201,11 @@
             text-overflow: ellipsis;
             white-space: nowrap;
         }
-        .sidebar-footer form { margin: 0; }
+
+        .sidebar-footer form {
+            margin: 0;
+        }
+
         .logout {
             display: flex;
             align-items: center;
@@ -192,9 +221,15 @@
             cursor: pointer;
             text-align: left;
         }
-        .logout:hover { background: var(--sidebar-hover); color: var(--sidebar-active); }
 
-        .main { min-width: 0; }
+        .logout:hover {
+            background: var(--sidebar-hover);
+            color: var(--sidebar-active);
+        }
+
+        .main {
+            min-width: 0;
+        }
 
         .container {
             max-width: 1180px;
@@ -202,9 +237,12 @@
             padding: 32px 32px 64px;
         }
 
-        /* Mobile: sidebar becomes a top bar */
+        /* Mobile */
         @media (max-width: 860px) {
-            .app { grid-template-columns: 1fr; }
+            .app {
+                grid-template-columns: 1fr;
+            }
+
             .sidebar {
                 position: static;
                 height: auto;
@@ -214,17 +252,49 @@
                 gap: 8px;
                 padding: 12px 16px;
             }
-            .brand { padding: 0; margin-right: auto; }
-            .brand span:last-child { display: none; }
-            .nav-label, .user { display: none; }
-            .nav { flex-direction: row; overflow-x: auto; order: 3; width: 100%; }
-            .nav a { white-space: nowrap; padding: 8px 10px; }
-            .sidebar-footer { margin: 0; padding: 0; border: 0; }
-            .logout span { display: none; }
-            .container { padding: 20px 16px 48px; }
+
+            .brand {
+                padding: 0;
+                margin-right: auto;
+            }
+
+            .brand span:last-child {
+                display: none;
+            }
+
+            .nav-label,
+            .user {
+                display: none;
+            }
+
+            .nav {
+                flex-direction: row;
+                overflow-x: auto;
+                order: 3;
+                width: 100%;
+            }
+
+            .nav a {
+                white-space: nowrap;
+                padding: 8px 10px;
+            }
+
+            .sidebar-footer {
+                margin: 0;
+                padding: 0;
+                border: 0;
+            }
+
+            .logout span {
+                display: none;
+            }
+
+            .container {
+                padding: 20px 16px 48px;
+            }
         }
 
-        /* ---------- Page header ---------- */
+        /* Page header */
         .page-header {
             display: flex;
             align-items: flex-end;
@@ -233,17 +303,24 @@
             flex-wrap: wrap;
             margin-bottom: 24px;
         }
+
         .page-header h1 {
             margin: 0;
             font-size: 24px;
             font-weight: 700;
             letter-spacing: -0.02em;
         }
+
         .page-subtitle {
             margin: 4px 0 0;
             color: var(--text-muted);
         }
-        .header-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+        .header-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
 
         .back-link {
             display: inline-flex;
@@ -253,9 +330,12 @@
             color: var(--text-muted);
             font-weight: 500;
         }
-        .back-link:hover { color: var(--text); }
 
-        /* ---------- Cards & stats ---------- */
+        .back-link:hover {
+            color: var(--text);
+        }
+
+        /* Cards and statistics */
         .card {
             background: var(--surface);
             border: 1px solid var(--border);
@@ -269,9 +349,11 @@
             gap: 16px;
             margin-bottom: 24px;
         }
+
         .stat {
             padding: 18px 20px;
         }
+
         .stat-label {
             display: flex;
             align-items: center;
@@ -280,6 +362,7 @@
             font-weight: 500;
             font-size: 13px;
         }
+
         .stat-value {
             margin-top: 8px;
             font-size: 26px;
@@ -287,13 +370,14 @@
             letter-spacing: -0.02em;
             font-variant-numeric: tabular-nums;
         }
+
         .stat-meta {
             margin-top: 2px;
             font-size: 13px;
             color: var(--text-subtle);
         }
 
-        /* ---------- Buttons ---------- */
+        /* Buttons */
         .btn {
             display: inline-flex;
             align-items: center;
@@ -312,35 +396,69 @@
             box-shadow: var(--shadow-sm);
             transition: background 0.15s, border-color 0.15s, box-shadow 0.15s;
         }
-        .btn:hover { background: var(--primary-hover); color: #fff; }
-        .btn:focus-visible { outline: none; box-shadow: 0 0 0 4px var(--brand-ring); }
-        .btn .icon { width: 16px; height: 16px; }
+
+        .btn:hover {
+            background: var(--primary-hover);
+            color: #fff;
+        }
+
+        .btn:focus-visible {
+            outline: none;
+            box-shadow: 0 0 0 4px var(--brand-ring);
+        }
+
+        .btn .icon {
+            width: 16px;
+            height: 16px;
+        }
 
         .btn-secondary {
             background: var(--surface);
             color: var(--text);
             border-color: var(--border-strong);
         }
-        .btn-secondary:hover { background: var(--surface-muted); color: var(--text); }
 
-        .btn-success { background: #059669; }
-        .btn-success:hover { background: #047857; }
+        .btn-secondary:hover {
+            background: var(--surface-muted);
+            color: var(--text);
+        }
 
-        .btn-sm { height: 32px; padding: 0 12px; font-size: 13px; }
+        .btn-success {
+            background: #059669;
+        }
 
-        /* ---------- Tables ---------- */
-        .table-card { overflow: hidden; }
-        .table-wrap { overflow-x: auto; }
+        .btn-success:hover {
+            background: #047857;
+        }
+
+        .btn-sm {
+            height: 32px;
+            padding: 0 12px;
+            font-size: 13px;
+        }
+
+        /* Tables */
+        .table-card {
+            overflow: hidden;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+        }
+
         table {
             width: 100%;
             border-collapse: collapse;
         }
-        th, td {
+
+        th,
+        td {
             padding: 14px 20px;
             text-align: left;
             border-bottom: 1px solid var(--border);
             vertical-align: middle;
         }
+
         th {
             background: var(--surface-muted);
             color: var(--text-muted);
@@ -349,36 +467,59 @@
             letter-spacing: 0.02em;
             white-space: nowrap;
         }
-        tbody tr:last-child td { border-bottom: none; }
-        tbody tr { transition: background 0.12s; }
-        tbody tr:hover { background: var(--surface-muted); }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        tbody tr {
+            transition: background 0.12s;
+        }
+
+        tbody tr:hover {
+            background: var(--surface-muted);
+        }
 
         .num {
             text-align: right;
             font-variant-numeric: tabular-nums;
             white-space: nowrap;
         }
-        .muted { color: var(--text-muted); }
-        .subtle { color: var(--text-subtle); }
-        .strong { font-weight: 600; }
+
+        .muted {
+            color: var(--text-muted);
+        }
+
+        .subtle {
+            color: var(--text-subtle);
+        }
+
+        .strong {
+            font-weight: 600;
+        }
 
         .empty-state {
             padding: 56px 24px;
             text-align: center;
             color: var(--text-muted);
         }
+
         .empty-state .icon {
             width: 40px;
             height: 40px;
             margin-bottom: 12px;
             color: var(--text-subtle);
         }
+
         .empty-state h3 {
             margin: 0 0 4px;
             color: var(--text);
             font-size: 15px;
         }
-        .empty-state p { margin: 0 0 16px; }
+
+        .empty-state p {
+            margin: 0 0 16px;
+        }
 
         /* People */
         .person {
@@ -387,7 +528,11 @@
             gap: 10px;
             min-width: 0;
         }
-        .person + .person { margin-top: 8px; }
+
+        .person + .person {
+            margin-top: 8px;
+        }
+
         .avatar {
             display: grid;
             place-items: center;
@@ -400,8 +545,17 @@
             font-size: 12px;
             font-weight: 700;
         }
-        .avatar.lg { width: 36px; height: 36px; font-size: 14px; }
-        .person-name { font-weight: 500; }
+
+        .avatar.lg {
+            width: 36px;
+            height: 36px;
+            font-size: 14px;
+        }
+
+        .person-name {
+            font-weight: 500;
+        }
+
         .edit-link {
             margin-left: auto;
             padding: 2px 8px;
@@ -412,9 +566,22 @@
             opacity: 0;
             transition: opacity 0.12s, background 0.12s;
         }
-        tr:hover .edit-link, .edit-link:focus-visible { opacity: 1; }
-        .edit-link:hover { background: var(--brand-soft); color: var(--brand); }
-        @media (hover: none) { .edit-link { opacity: 1; } }
+
+        tr:hover .edit-link,
+        .edit-link:focus-visible {
+            opacity: 1;
+        }
+
+        .edit-link:hover {
+            background: var(--brand-soft);
+            color: var(--brand);
+        }
+
+        @media (hover: none) {
+            .edit-link {
+                opacity: 1;
+            }
+        }
 
         /* Occupancy bar */
         .meter {
@@ -423,6 +590,7 @@
             gap: 10px;
             min-width: 140px;
         }
+
         .meter-track {
             flex: 1;
             height: 6px;
@@ -430,12 +598,17 @@
             background: var(--border);
             overflow: hidden;
         }
+
         .meter-fill {
             height: 100%;
             border-radius: 999px;
             background: var(--brand);
         }
-        .meter-fill.full { background: var(--danger); }
+
+        .meter-fill.full {
+            background: var(--danger);
+        }
+
         .meter-text {
             font-size: 12px;
             color: var(--text-muted);
@@ -443,7 +616,7 @@
             white-space: nowrap;
         }
 
-        /* ---------- Badges ---------- */
+        /* Badges */
         .badge {
             display: inline-flex;
             align-items: center;
@@ -454,6 +627,7 @@
             font-weight: 600;
             white-space: nowrap;
         }
+
         .badge::before {
             content: "";
             width: 6px;
@@ -461,10 +635,26 @@
             border-radius: 50%;
             background: currentColor;
         }
-        .badge-green { background: var(--success-soft); color: var(--success); }
-        .badge-red { background: var(--danger-soft); color: var(--danger); }
-        .badge-amber { background: var(--warning-soft); color: var(--warning); }
-        .badge-gray { background: var(--neutral-soft); color: var(--neutral); }
+
+        .badge-green {
+            background: var(--success-soft);
+            color: var(--success);
+        }
+
+        .badge-red {
+            background: var(--danger-soft);
+            color: var(--danger);
+        }
+
+        .badge-amber {
+            background: var(--warning-soft);
+            color: var(--warning);
+        }
+
+        .badge-gray {
+            background: var(--neutral-soft);
+            color: var(--neutral);
+        }
 
         .code {
             font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
@@ -475,8 +665,13 @@
             border: 1px solid var(--border);
         }
 
-        /* ---------- Messages ---------- */
-        .messages { display: grid; gap: 8px; margin-bottom: 20px; }
+        /* Messages */
+        .messages {
+            display: grid;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
         .message {
             display: flex;
             align-items: flex-start;
@@ -487,21 +682,36 @@
             background: var(--surface);
             font-weight: 500;
         }
-        .message.success { background: var(--success-soft); border-color: transparent; color: var(--success); }
-        .message.error { background: var(--danger-soft); border-color: transparent; color: var(--danger); }
 
-        /* ---------- Forms ---------- */
+        .message.success {
+            background: var(--success-soft);
+            border-color: transparent;
+            color: var(--success);
+        }
+
+        .message.error {
+            background: var(--danger-soft);
+            border-color: transparent;
+            color: var(--danger);
+        }
+
+        /* Forms */
         .form-card {
             max-width: 560px;
             padding: 28px;
         }
-        .field { margin-bottom: 20px; }
+
+        .field {
+            margin-bottom: 20px;
+        }
+
         .field label {
             display: block;
             margin-bottom: 6px;
             font-weight: 600;
             font-size: 13px;
         }
+
         .field input,
         .field select,
         .field textarea,
@@ -517,14 +727,19 @@
             box-shadow: var(--shadow-sm);
             transition: border-color 0.15s, box-shadow 0.15s;
         }
+
         .field textarea {
             height: auto;
             min-height: 130px;
             padding: 10px 12px;
             resize: vertical;
         }
+
         .field input::placeholder,
-        .inline-form input::placeholder { color: var(--text-subtle); }
+        .inline-form input::placeholder {
+            color: var(--text-subtle);
+        }
+
         .field input:focus,
         .field select:focus,
         .field textarea:focus,
@@ -533,14 +748,32 @@
             border-color: var(--brand);
             box-shadow: 0 0 0 4px var(--brand-ring);
         }
+
         .field.has-error input,
         .field.has-error select,
-        .field.has-error textarea { border-color: var(--danger); }
+        .field.has-error textarea {
+            border-color: var(--danger);
+        }
+
         .field.has-error input:focus,
         .field.has-error select:focus,
-        .field.has-error textarea:focus { box-shadow: 0 0 0 4px var(--danger-soft); }
-        .help { margin-top: 6px; font-size: 12.5px; color: var(--text-muted); }
-        .error-text { margin-top: 6px; font-size: 12.5px; color: var(--danger); font-weight: 500; }
+        .field.has-error textarea:focus {
+            box-shadow: 0 0 0 4px var(--danger-soft);
+        }
+
+        .help {
+            margin-top: 6px;
+            font-size: 12.5px;
+            color: var(--text-muted);
+        }
+
+        .error-text {
+            margin-top: 6px;
+            font-size: 12.5px;
+            color: var(--danger);
+            font-weight: 500;
+        }
+
         .form-errors {
             margin-bottom: 20px;
             padding: 12px 14px;
@@ -549,6 +782,7 @@
             color: var(--danger);
             font-weight: 500;
         }
+
         .form-actions {
             display: flex;
             gap: 10px;
@@ -563,9 +797,14 @@
             align-items: center;
             margin: 0;
         }
-        .inline-form input { width: 110px; height: 32px; font-size: 13px; }
 
-        /* ---------- Auth ---------- */
+        .inline-form input {
+            width: 110px;
+            height: 32px;
+            font-size: 13px;
+        }
+
+        /* Authentication */
         .auth {
             min-height: 100vh;
             display: grid;
@@ -573,36 +812,129 @@
             padding: 24px 16px;
             background: var(--bg);
         }
+
         .auth-card {
             width: 100%;
             max-width: 400px;
             padding: 32px;
             box-shadow: var(--shadow);
         }
-        .auth-card .brand-mark { width: 40px; height: 40px; border-radius: 10px; margin-bottom: 20px; }
-        .auth-card h1 { margin: 0; font-size: 22px; letter-spacing: -0.02em; }
-        .auth-card .page-subtitle { margin-bottom: 24px; }
-        .auth-card .btn { width: 100%; height: 42px; margin-top: 4px; }
+
+        .auth-card .brand-mark {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .auth-card h1 {
+            margin: 0;
+            font-size: 22px;
+            letter-spacing: -0.02em;
+        }
+
+        .auth-card .page-subtitle {
+            margin-bottom: 24px;
+        }
+
+        .auth-card .btn {
+            width: 100%;
+            height: 42px;
+            margin-top: 4px;
+        }
     </style>
 </head>
+
 <body>
-    {# Icon sprite: referenced with <svg class="icon"><use href="#i-name"/></svg> #}
+    <!-- Shared icons -->
     <svg width="0" height="0" style="position: absolute" aria-hidden="true">
-        <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-6h4v6"/></symbol>
-        <symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18"/><path d="M16 15h2"/><path d="M6 6V5a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></symbol>
-        <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6"/><path d="M9 12h6"/></symbol>
-        <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></symbol>
-        <symbol id="i-logout" viewBox="0 0 24 24"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17l-5-5 5-5"/><path d="M5 12h11"/></symbol>
-        <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="M5 12h14"/></symbol>
-        <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="M11 18l-6-6 6-6"/></symbol>
-        <symbol id="i-bed" viewBox="0 0 24 24"><path d="M3 18V6"/><path d="M3 14h18v4"/><path d="M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="2"/></symbol>
-        <symbol id="i-door" viewBox="0 0 24 24"><path d="M5 21V4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17"/><path d="M3 21h18"/><circle cx="15" cy="12" r="1"/></symbol>
-        <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></symbol>
-        <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4"/><path d="M12 16h.01"/></symbol>
-        <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
-        <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7"/><path d="M18 14a6 6 0 0 1 3.5 6"/></symbol>
-        <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M10.8 12.2 20 3"/><path d="M17 6l3 3"/><path d="M15 8l2 2"/></symbol>
-        <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></symbol>
+        <symbol id="i-home" viewBox="0 0 24 24">
+            <path d="M3 10.5 12 3l9 7.5"/>
+            <path d="M5 9.5V20h14V9.5"/>
+            <path d="M10 20v-6h4v6"/>
+        </symbol>
+
+        <symbol id="i-wallet" viewBox="0 0 24 24">
+            <rect x="3" y="6" width="18" height="14" rx="2"/>
+            <path d="M3 10h18"/>
+            <path d="M16 15h2"/>
+            <path d="M6 6V5a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/>
+        </symbol>
+
+        <symbol id="i-receipt" viewBox="0 0 24 24">
+            <path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/>
+            <path d="M9 8h6"/>
+            <path d="M9 12h6"/>
+        </symbol>
+
+        <symbol id="i-chat" viewBox="0 0 24 24">
+            <path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>
+        </symbol>
+
+        <symbol id="i-logout" viewBox="0 0 24 24">
+            <path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/>
+            <path d="M10 17l-5-5 5-5"/>
+            <path d="M5 12h11"/>
+        </symbol>
+
+        <symbol id="i-plus" viewBox="0 0 24 24">
+            <path d="M12 5v14"/>
+            <path d="M5 12h14"/>
+        </symbol>
+
+        <symbol id="i-arrow-left" viewBox="0 0 24 24">
+            <path d="M19 12H5"/>
+            <path d="M11 18l-6-6 6-6"/>
+        </symbol>
+
+        <symbol id="i-bed" viewBox="0 0 24 24">
+            <path d="M3 18V6"/>
+            <path d="M3 14h18v4"/>
+            <path d="M21 14v-2a3 3 0 0 0-3-3h-7v5"/>
+            <circle cx="7" cy="11" r="2"/>
+        </symbol>
+
+        <symbol id="i-door" viewBox="0 0 24 24">
+            <path d="M5 21V4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17"/>
+            <path d="M3 21h18"/>
+            <circle cx="15" cy="12" r="1"/>
+        </symbol>
+
+        <symbol id="i-chart" viewBox="0 0 24 24">
+            <path d="M4 20V10"/>
+            <path d="M10 20V4"/>
+            <path d="M16 20v-7"/>
+            <path d="M22 20H2"/>
+        </symbol>
+
+        <symbol id="i-alert" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 8v4"/>
+            <path d="M12 16h.01"/>
+        </symbol>
+
+        <symbol id="i-check" viewBox="0 0 24 24">
+            <path d="M20 6 9 17l-5-5"/>
+        </symbol>
+
+        <symbol id="i-users" viewBox="0 0 24 24">
+            <circle cx="9" cy="8" r="3.5"/>
+            <path d="M2.5 20a6.5 6.5 0 0 1 13 0"/>
+            <path d="M16 4.5a3.5 3.5 0 0 1 0 7"/>
+            <path d="M18 14a6 6 0 0 1 3.5 6"/>
+        </symbol>
+
+        <symbol id="i-key" viewBox="0 0 24 24">
+            <circle cx="8" cy="15" r="4"/>
+            <path d="M10.8 12.2 20 3"/>
+            <path d="M17 6l3 3"/>
+            <path d="M15 8l2 2"/>
+        </symbol>
+
+        <symbol id="i-phone" viewBox="0 0 24 24">
+            <rect x="7" y="2" width="10" height="20" rx="2"/>
+            <path d="M11 18h2"/>
+        </symbol>
     </svg>
 
     {% block body %}
@@ -610,68 +942,103 @@
     <div class="app">
         <aside class="sidebar">
             <a class="brand" href="{% if request.user.is_staff %}{% url 'dashboard' %}{% else %}{% url 'my_account' %}{% endif %}">
-                <span class="brand-mark"><svg class="icon"><use href="#i-bed"/></svg></span>
+                <span class="brand-mark">
+                    <svg class="icon"><use href="#i-bed"/></svg>
+                </span>
                 <span>Smart Hostel</span>
             </a>
-            <a href="{% url 'bookings' %}" class="{% if name == 'bookings' %}active{% endif %}">
-            <svg class="icon"><use href="#i-key"/></svg> Bookings
-            </a>
-            <a href="{% url 'room_changes' %}" class="{% if name == 'room_changes' %}active{% endif %}">
-            <svg class="icon"><use href="#i-door"/></svg> Room changes
-            </a>
-            <a href="{% url 'reports' %}" class="{% if name == 'reports' or name == 'report_detail' %}active{% endif %}">
-                <svg class="icon"><use href="#i-chart"/></svg> Reports
-                </a>
 
             {% if request.user.is_staff %}
             <div class="nav-label">Manage</div>
+
             <nav class="nav">
                 <a href="{% url 'dashboard' %}" class="{% if name == 'dashboard' or name == 'add_room' or name == 'add_tenant' or name == 'edit_tenant' %}active{% endif %}">
-                    <svg class="icon"><use href="#i-door"/></svg> Rooms
+                    <svg class="icon"><use href="#i-door"/></svg>
+                    Rooms
                 </a>
+
+                <a href="{% url 'bookings' %}" class="{% if name == 'bookings' %}active{% endif %}">
+                    <svg class="icon"><use href="#i-key"/></svg>
+                    Bookings
+                </a>
+
+                <a href="{% url 'room_changes' %}" class="{% if name == 'room_changes' %}active{% endif %}">
+                    <svg class="icon"><use href="#i-door"/></svg>
+                    Room changes
+                </a>
+
+                <a href="{% url 'reports' %}" class="{% if name == 'reports' or name == 'report_detail' %}active{% endif %}">
+                    <svg class="icon"><use href="#i-chart"/></svg>
+                    Reports
+                </a>
+
                 <a href="{% url 'balances' %}" class="{% if name == 'balances' %}active{% endif %}">
-                    <svg class="icon"><use href="#i-wallet"/></svg> Balances
+                    <svg class="icon"><use href="#i-wallet"/></svg>
+                    Balances
                 </a>
+
                 <a href="{% url 'payments' %}" class="{% if name == 'payments' or name == 'add_payment' %}active{% endif %}">
-                    <svg class="icon"><use href="#i-receipt"/></svg> Payments
+                    <svg class="icon"><use href="#i-receipt"/></svg>
+                    Payments
                 </a>
+
                 <a href="{% url 'complaints' %}" class="{% if name == 'complaints' or name == 'add_complaint' %}active{% endif %}">
-                    <svg class="icon"><use href="#i-chat"/></svg> Complaints
+                    <svg class="icon"><use href="#i-chat"/></svg>
+                    Complaints
                 </a>
+
                 <a href="{% url 'users' %}" class="{% if name == 'users' or name == 'add_admin' or name == 'add_tenant_account' %}active{% endif %}">
-                    <svg class="icon"><use href="#i-users"/></svg> Users
+                    <svg class="icon"><use href="#i-users"/></svg>
+                    Users
                 </a>
             </nav>
+
             {% else %}
             <div class="nav-label">My hostel</div>
+
             <nav class="nav">
                 <a href="{% url 'my_account' %}" class="{% if name == 'my_account' %}active{% endif %}">
-                    <svg class="icon"><use href="#i-home"/></svg> My account
+                    <svg class="icon"><use href="#i-home"/></svg>
+                    My account
                 </a>
+
                 <a href="{% url 'book_rooms' %}" class="{% if name == 'book_rooms' or name == 'book_room' %}active{% endif %}">
-                    <svg class="icon"><use href="#i-door"/></svg> Book a room
+                    <svg class="icon"><use href="#i-door"/></svg>
+                    Book a room
                 </a>
+
                 <a href="{% url 'change_room' %}" class="{% if name == 'change_room' %}active{% endif %}">
-                    <svg class="icon"><use href="#i-door"/></svg> Change room
+                    <svg class="icon"><use href="#i-door"/></svg>
+                    Change room
                 </a>
+
                 <a href="{% url 'complaints' %}" class="{% if name == 'complaints' or name == 'add_complaint' %}active{% endif %}">
-                    <svg class="icon"><use href="#i-chat"/></svg> Complaints
+                    <svg class="icon"><use href="#i-chat"/></svg>
+                    Complaints
                 </a>
             </nav>
             {% endif %}
 
             <div class="sidebar-footer">
                 <div class="user">
-                    <span class="avatar">{{ request.user.username|slice:":1"|upper }}</span>
-                    <span class="user-name">{{ request.user.username }}</span>
+                    <span class="avatar">
+                        {{ request.user.username|slice:":1"|upper }}
+                    </span>
+                    <span class="user-name">
+                        {{ request.user.username }}
+                    </span>
                 </div>
+
                 <a href="{% url 'change_password' %}" class="logout{% if name == 'change_password' or name == 'change_password_done' %} active{% endif %}">
-                    <svg class="icon"><use href="#i-key"/></svg><span>Change password</span>
+                    <svg class="icon"><use href="#i-key"/></svg>
+                    <span>Change password</span>
                 </a>
+
                 <form method="post" action="{% url 'logout' %}">
                     {% csrf_token %}
                     <button type="submit" class="logout">
-                        <svg class="icon"><use href="#i-logout"/></svg><span>Log out</span>
+                        <svg class="icon"><use href="#i-logout"/></svg>
+                        <span>Log out</span>
                     </button>
                 </form>
             </div>
@@ -680,18 +1047,19 @@
         <div class="main">
             <main class="container">
                 {% if messages %}
-                    <div class="messages" role="status">
-                        {% for message in messages %}
-                            <div class="message {{ message.tags }}">
-                                {% if message.tags == "error" %}
-                                    <svg class="icon"><use href="#i-alert"/></svg>
-                                {% else %}
-                                    <svg class="icon"><use href="#i-check"/></svg>
-                                {% endif %}
-                                <span>{{ message }}</span>
-                            </div>
-                        {% endfor %}
+                <div class="messages" role="status">
+                    {% for message in messages %}
+                    <div class="message {{ message.tags }}">
+                        {% if message.tags == "error" %}
+                            <svg class="icon"><use href="#i-alert"/></svg>
+                        {% else %}
+                            <svg class="icon"><use href="#i-check"/></svg>
+                        {% endif %}
+
+                        <span>{{ message }}</span>
                     </div>
+                    {% endfor %}
+                </div>
                 {% endif %}
 
                 {% block content %}{% endblock %}

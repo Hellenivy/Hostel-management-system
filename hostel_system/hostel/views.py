@@ -172,45 +172,68 @@ def move_out_tenant(request, tenant_id):
             "Their payment history and any balance are kept.",
         )
     return redirect("dashboard")
-
-
 @staff_required
 def balances(request):
-    tenants = Tenant.objects.select_related("room")
+    zero = Decimal("0.00")
+
+    tenants = (
+        Tenant.objects
+        .select_related("room")
+        .order_by("full_name")
+    )
+
     balance_list = []
+
+    stats = {
+        "rent_due": zero,
+        "collected": zero,
+        "outstanding": zero,
+        "credit": zero,
+        "owing_count": 0,
+    }
 
     for tenant in tenants:
         summary = rent_summary(tenant)
-        balance = summary["balance"]
 
-        if balance < 0:
-            status = "Overpaid"
-        elif balance == 0:
-            status = "Paid up"
-        else:
+        balance = summary["balance"]
+        amount_due = max(balance, zero)
+        credit = max(-balance, zero)
+
+        if amount_due > zero:
             status = "Owes"
+        elif credit > zero:
+            status = "In credit"
+        else:
+            status = "Settled"
 
         balance_list.append({
             "tenant": tenant,
+            "monthly_rent": summary["monthly_rent"],
+            "months_billed": summary["months_billed"],
+            "rent_adjustment": tenant.rent_adjustment,
             "rent_due": summary["rent_due"],
             "total_paid": summary["total_paid"],
             "balance": balance,
+            "amount_due": amount_due,
+            "credit": credit,
             "status": status,
         })
 
-    stats = {
-        "rent_due": sum(item["rent_due"] for item in balance_list),
-        "collected": sum(item["total_paid"] for item in balance_list),
-        "outstanding": sum(
-            item["balance"] for item in balance_list if item["balance"] > 0
-        ),
-        "owing_count": sum(1 for item in balance_list if item["balance"] > 0),
-    }
+        stats["rent_due"] += summary["rent_due"]
+        stats["collected"] += summary["total_paid"]
+        stats["outstanding"] += amount_due
+        stats["credit"] += credit
+
+        if amount_due > zero:
+            stats["owing_count"] += 1
 
     return render(
         request,
         "hostel/balances.html",
-        {"balance_list": balance_list, "stats": stats}
+        {
+            "balance_list": balance_list,
+            "stats": stats,
+        },
     )
 
 

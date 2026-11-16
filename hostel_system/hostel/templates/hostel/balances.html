@@ -1,133 +1,213 @@
 {% extends "hostel/base.html" %}
+{% load l10n %}
 
-{% block title %}Rent Balances{% endblock %}
+{% block title %}Rent &amp; Balances{% endblock %}
 
 {% block content %}
-    <div class="page-header">
-        <div>
-            <h1>Rent balances</h1>
-            <p class="page-subtitle">What each tenant owes and M-Pesa requests for anything outstanding.</p>
+<div class="page-header">
+    <div>
+        <h1>Rent &amp; Balances</h1>
+        <p class="page-subtitle">
+            Cumulative rent charges, payments, outstanding rent and tenant credit.All amounts are in KES.
+        </p>
+    </div>
+</div>
+
+<div class="stats"
+     style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
+
+    <div class="card stat">
+        <div class="stat-label">Total rent charged</div>
+        <div class="stat-value">
+            {{ stats.rent_due|floatformat:"2g" }}
+        </div>
+        <div class="stat-meta">
+            Charges across all tenant accounts
         </div>
     </div>
 
-    <div class="stats">
-        <div class="card stat">
-            <div class="stat-label"><svg class="icon"><use href="#i-receipt"/></svg> Rent due</div>
-            <div class="stat-value">{{ stats.rent_due|floatformat:"0g" }}</div>
-            <div class="stat-meta">KES across all tenants</div>
+    <div class="card stat">
+        <div class="stat-label">Payments received</div>
+        <div class="stat-value">
+            {{ stats.collected|floatformat:"2g" }}
         </div>
-        <div class="card stat">
-            <div class="stat-label"><svg class="icon"><use href="#i-check"/></svg> Collected</div>
-            <div class="stat-value">{{ stats.collected|floatformat:"0g" }}</div>
-            <div class="stat-meta">KES received</div>
-        </div>
-        <div class="card stat">
-            <div class="stat-label"><svg class="icon"><use href="#i-alert"/></svg> Outstanding</div>
-            <div class="stat-value">{{ stats.outstanding|floatformat:"0g" }}</div>
-            <div class="stat-meta">{{ stats.owing_count }} tenant{{ stats.owing_count|pluralize }} owing</div>
+        <div class="stat-meta">
+            All recorded tenant payments
         </div>
     </div>
 
-    <div class="card table-card">
-        {% if balance_list %}
-        <div class="table-wrap">
-            <table>
-                <thead>
-                    <tr>
-                        <th>Tenant</th>
-                        <th>Room</th>
-                        <th class="num">Rent due</th>
-                        <th class="num">Paid</th>
-                        <th class="num">Balance</th>
-                        <th>Status</th>
-                        <th>Request payment</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {% for item in balance_list %}
-                    <tr>
-                        <td>
-                            <div class="person">
-                                <span class="avatar">{{ item.tenant.full_name|slice:":1"|upper }}</span>
-                                <div style="min-width: 0;">
-                                    <div class="person-name">{{ item.tenant.full_name }}</div>
-                                    <div class="subtle" style="font-size: 12px;">{{ item.tenant.phone }}</div>
+    <div class="card stat">
+        <div class="stat-label">Outstanding rent</div>
+        <div class="stat-value">
+            {{ stats.outstanding|floatformat:"2g" }}
+        </div>
+        <div class="stat-meta">
+            {{ stats.owing_count }}
+            tenant{{ stats.owing_count|pluralize }} owing
+        </div>
+    </div>
+
+    <div class="card stat">
+        <div class="stat-label">Tenant credit</div>
+        <div class="stat-value">
+            {{ stats.credit|floatformat:"2g" }}
+        </div>
+        <div class="stat-meta">
+            Payments exceeding current charges
+        </div>
+    </div>
+</div>
+
+<div class="card table-card">
+    {% if balance_list %}
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Tenant</th>
+                    <th>Room</th>
+                    <th class="num">Rent charged</th>
+                    <th class="num">Paid</th>
+                    <th class="num">Amount due</th>
+                    <th class="num">Credit</th>
+                    <th>Status</th>
+                    <th>Request payment</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for item in balance_list %}
+                <tr>
+                    <td>
+                        <div class="person">
+                            <span class="avatar">
+                                {{ item.tenant.full_name|slice:":1"|upper }}
+                            </span>
+
+                            <div>
+                                <div class="person-name">
+                                    {{ item.tenant.full_name }}
                                 </div>
-                                <a class="edit-link" href="{% url 'edit_tenant' item.tenant.id %}">Edit</a>
-    <form method="post" action="{% url 'delete_tenant' item.tenant.id %}" style="display:inline"
-      onsubmit="return confirm('Delete {{ item.tenant.full_name|escapejs }} and ALL their payments and complaints?This cannot be undone.');">
-    {% csrf_token %}
-    <input type="hidden" name="next" value="balances">
-    <button type="submit" class="edit-link" style="background:none;border:none;padding:0;cursor:pointer;font:inherit;color:#dc2626">Delete</button>
-</form>            
+
+                                <div class="subtle">
+                                    {{ item.tenant.phone }}
+                                </div>
+
+                                {% if item.tenant.move_out_date %}
+                                <div class="subtle">
+                                    Moved out:
+                                    {{ item.tenant.move_out_date|date:"d M Y" }}
+                                </div>
+                                {% endif %}
+
+                                <a class="edit-link"
+                                   href="{% url 'edit_tenant' item.tenant.id %}">
+                                    View / edit tenant
+                                </a>
                             </div>
-                        </td>
+                        </div>
+                    </td>
 
-                        <td>
-                            {% if item.tenant.room %}
-                                {{ item.tenant.room.room_number }}
-                            {% else %}
-                                <span class="subtle">Unassigned</span>
-                            {% endif %}
-                        </td>
+                    <td>
+                        {% if item.tenant.room %}
+                            {{ item.tenant.room.room_number }}
+                        {% else %}
+                            <span class="subtle">Unassigned</span>
+                        {% endif %}
+                    </td>
 
-                        <td class="num">{{ item.rent_due|floatformat:"2g" }}</td>
+                    <td class="num">
+                        <div>
+                            {{ item.rent_due|floatformat:"2g" }}
+                        </div>
 
-                        <td class="num">{{ item.total_paid|floatformat:"2g" }}</td>
+                        <div class="subtle" style="font-size: 12px;">
+                            {{ item.monthly_rent|floatformat:"2g" }}
+                            &times;
+                            {{ item.months_billed }}
+                            month{{ item.months_billed|pluralize }}
+                        </div>
 
-                        <td class="num strong">
-                            {% if item.balance < 0 %}
-                                &minus;{{ item.balance|floatformat:"2g"|cut:"-" }}
-                            {% else %}
-                                {{ item.balance|floatformat:"2g" }}
-                            {% endif %}
-                        </td>
+                        {% if item.rent_adjustment %}
+                        <div class="subtle" style="font-size: 12px;">
+                            Adjustment:
+                            {{ item.rent_adjustment|floatformat:"2g" }}
+                        </div>
+                        {% endif %}
+                    </td>
 
-                        <td>
-                            {% if item.status == "Overpaid" %}
-                                <span class="badge badge-gray">Overpaid</span>
-                            {% elif item.status == "Paid up" %}
-                                <span class="badge badge-green">Paid up</span>
-                            {% else %}
-                                <span class="badge badge-red">Owes</span>
-                            {% endif %}
-                        </td>
+                    <td class="num">
+                        {{ item.total_paid|floatformat:"2g" }}
+                    </td>
 
-                        <td>
-                            {% if item.balance > 0 %}
-                                <form method="post" class="inline-form"
-                                      action="{% url 'request_mpesa_payment' item.tenant.id %}">
-                                    {% csrf_token %}
-                                    <input
-                                        type="number"
-                                        name="amount"
-                                        min="1"
-                                        max="{{ item.balance }}"
-                                        step="1"
-                                        placeholder="KES"
-                                        aria-label="Amount in KES for {{ item.tenant.full_name }}"
-                                        required
-                                    >
-                                    <button type="submit" class="btn btn-sm btn-success">
-                                        <svg class="icon"><use href="#i-phone"/></svg> M-Pesa
-                                    </button>
-                                </form>
-                            {% else %}
-                                <span class="subtle">Nothing due</span>
-                            {% endif %}
-                        </td>
-                    </tr>
-                    {% endfor %}
-                </tbody>
-            </table>
-        </div>
-        {% else %}
-            <div class="empty-state">
-                <svg class="icon"><use href="#i-users"/></svg>
-                <h3>No tenants yet</h3>
-                <p>Balances appear here once tenants are added.</p>
-                <a href="{% url 'add_tenant' %}" class="btn"><svg class="icon"><use href="#i-plus"/></svg> Add tenant</a>
-            </div>
-        {% endif %}
+                    <td class="num strong">
+                        {{ item.amount_due|floatformat:"2g" }}
+                    </td>
+
+                    <td class="num">
+                        {{ item.credit|floatformat:"2g" }}
+                    </td>
+
+                    <td>
+                        {% if item.status == "Owes" %}
+                            <span class="badge badge-red">Owes</span>
+                        {% elif item.status == "In credit" %}
+                            <span class="badge badge-gray">In credit</span>
+                        {% else %}
+                            <span class="badge badge-green">Settled</span>
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        {% if item.amount_due >= 1 %}
+                        <form
+                            method="post"
+                            class="inline-form"
+                            action="{% url 'request_mpesa_payment' item.tenant.id %}"
+                        >
+                            {% csrf_token %}
+
+                            <input
+                                type="number"
+                                name="amount"
+                                min="1"
+                                max="{{ item.amount_due|unlocalize }}"
+                                step="1"
+                                placeholder="KES"
+                                aria-label="Payment amount for {{ item.tenant.full_name }}"
+                                required
+                            >
+
+                            <button
+                                type="submit"
+                                class="btn btn-sm btn-success"
+                            >
+                                M-Pesa
+                            </button>
+                        </form>
+                        {% elif item.amount_due > 0 %}
+                            <span class="subtle">
+                                Below KES 1
+                            </span>
+                        {% else %}
+                            <span class="subtle">Nothing due</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
     </div>
+
+    {% else %}
+    <div class="empty-state">
+        <h3>No tenants yet</h3>
+        <p>Rent balances appear after tenants are added.</p>
+
+        <a href="{% url 'add_tenant' %}" class="btn">
+            Add tenant
+        </a>
+    </div>
+    {% endif %}
+</div>
 {% endblock %}
