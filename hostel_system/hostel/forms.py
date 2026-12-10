@@ -13,6 +13,10 @@ class BookingForm(forms.ModelForm):
             'move_in_date': forms.DateInput(attrs={'type': 'date'}),
         }
 
+    def __init__(self, *args, student=None, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.student = student
+
     def clean_phone(self):
         phone = self.cleaned_data.get('phone', '').strip()
         if format_phone_number(phone) is None:
@@ -20,6 +24,22 @@ class BookingForm(forms.ModelForm):
                 "Enter a valid Safaricom number,like 0712345678."
             )
         return phone
+
+    def clean_id_number(self):
+        id_number = self.cleaned_data.get('id_number', '').strip()
+        # Catch a taken ID now, instead of when the manager tries to confirm.
+        if Tenant.objects.filter(id_number__iexact=id_number).exists():
+            raise forms.ValidationError(
+                "A tenant with this ID number already exists."
+            )
+        others = Booking.objects.filter(id_number__iexact=id_number, status="Reserved")
+        if self.student is not None:
+            others = others.exclude(student=self.student)
+        if others.exists():
+            raise forms.ValidationError(
+                "This ID number is already used in another booking."
+            )
+        return id_number
 class PaymentForm(forms.ModelForm):
     class Meta:
         model = Payment

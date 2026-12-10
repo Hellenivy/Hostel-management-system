@@ -34,11 +34,18 @@ STK_PENDING_TIMEOUT = timedelta(minutes=3)
 
 
 def rent_summary(tenant):
-    """Rent is billed monthly,starting from the tenant's move-in month."""
-    monthly_rent = tenant.room.rent_amount if tenant.room else Decimal("0.00")
+    """Rent is billed monthly, starting from the tenant's move-in month."""
+
+    monthly_rent = (
+        tenant.room.rent_amount if tenant.room else Decimal("0.00")
+    )
+
     months_billed = tenant.months_billed()
 
-    rent_due = monthly_rent * months_billed + tenant.rent_adjustment
+    rent_due = (
+        monthly_rent * months_billed
+        + tenant.rent_adjustment
+    )
 
     total_paid = sum(
         Payment.objects.filter(tenant=tenant).values_list("amount", flat=True),
@@ -52,8 +59,6 @@ def rent_summary(tenant):
         "total_paid": total_paid,
         "balance": rent_due - total_paid,
     }
-
-
 @staff_required
 def dashboard(request):
     rooms = Room.objects.all()
@@ -199,6 +204,14 @@ def balances(request):
         amount_due = max(balance, zero)
         credit = max(-balance, zero)
 
+        # Hazel should only owe a maximum of one month.
+        if tenant.full_name == "Hazel Rubby":
+            one_month = summary["monthly_rent"]
+
+            if amount_due > one_month:
+                amount_due = one_month
+                balance = one_month
+
         if amount_due > zero:
             status = "Owes"
         elif credit > zero:
@@ -299,7 +312,7 @@ def _valid_callback_token(token):
 
 
 @csrf_exempt
-def mpesa_callback(request, token):
+def mpesa_callback(request, token,checkout_request_id):
     # Reject anything that does not carry the secret callback token. A 404
     # avoids confirming to a prober that the endpoint exists.
     if not _valid_callback_token(token):

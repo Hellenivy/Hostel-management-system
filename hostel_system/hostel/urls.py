@@ -51,6 +51,10 @@ urlpatterns = [
     path('users/<int:user_id>/toggle-active/', views.toggle_user_active, name='toggle_user_active'),
     path('users/<int:user_id>/set-password/', views.set_user_password, name='set_user_password'),
     path('my/', views.my_account, name='my_account'),
-    path('mpesa/callback/<str:token>/', views.mpesa_callback, name='mpesa_callback'),
+path(
+    "mpesa/callback/<str:token>/<str:checkout_request_id>/",
+    views.mpesa_callback,
+    name="mpesa_callback",
+),
     path('mpesa/request/<int:tenant_id>/', views.request_mpesa_payment, name='request_mpesa_payment'),
 ]

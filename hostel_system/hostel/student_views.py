@@ -52,7 +52,7 @@ def book_room_page(request, room_id):
     room = get_object_or_404(Room, id=room_id)
 
     if request.method == "POST":
-        form = BookingForm(request.POST)
+        form = BookingForm(request.POST, student=request.user)
         if form.is_valid():
             try:
                 book_room(student=request.user, room_id=room.id, **form.cleaned_data)
@@ -66,7 +66,7 @@ def book_room_page(request, room_id):
                 )
             return redirect("book_rooms")
     else:
-        form = BookingForm()
+        form = BookingForm(student=request.user)
 
     return render(request, "hostel/book_room.html", {
         "form": form,
