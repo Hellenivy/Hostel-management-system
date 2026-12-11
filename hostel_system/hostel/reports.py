@@ -252,9 +252,11 @@ REPORTS = {
 # Downloads
 
 def _safe_cell(value):
-    # Stop spreadsheet programs from running a cell that starts like a formula.
+ # Stop spreadsheet programs from running a cell that starts like a formula.
     text = str(value)
-    if text and text[0] in "=+-@\t\r":
+    if text in ("", "-"):
+        return text
+    if text[0] in "=+-@\t\r":
         return "'" + text
     return text
 
